@@ -4,7 +4,7 @@ Tracks the phases in [ROADMAP.md](ROADMAP.md). For each topic: study -> explain 
 
 ## Current phase
 
-**Phase 0: Safety and access** (ROADMAP §1.1; existing VPS audit in §5.1; access/budget questions below). Started: _not yet_. Security precedes tool grants; pending optional CLI/cloud/VPS work does not prevent approved IDE study in A.
+**Phase 0: Safety and access** (ROADMAP §1.1; existing VPS audit in §5.1; access/budget questions below). Started: 2026-11-06. Security precedes tool grants; pending optional CLI/cloud/VPS work does not prevent approved IDE study in A.
 
 Recommended core order: **0 -> A -> B -> E -> D**; D can run alongside E after B is repeatable. C and F are optional. No fixed weekly calendar or mandatory extra harness/certificate.
 
@@ -12,13 +12,40 @@ Recommended core order: **0 -> A -> B -> E -> D**; D can run alongside E after B
 
 | Phase | Machine | Status | Started | Exit criterion met |
 |---|---|---|---|---|
-| 0. Safety and access | both + existing VPS | not started | | |
-| A. Single-agent mastery | both | not started | | |
-| B. Coding-agent team | both | not started | | |
+| 0. Safety and access | both + existing VPS | in progress (§1.1 reading done) | 2026-11-06 | |
+| A. Single-agent mastery | both | not started formally; customization evidenced in game-flipper (CLAUDE.md, role prompts) | | no single-agent §10 baseline yet |
+| B. Coding-agent team | both | in progress: §3.1–3.5 studied, harness evidence (see §3 table) | 2026-11-13 | partial: isolated review, test gate and CI exist; candidate pinning, CI-blocks-merge demo and matched comparison open |
 | E. Building AI applications | both; approved APIs | not started | | |
-| D. Scripted orchestration | home; work if approved | not started | | |
+| D. Scripted orchestration | home; work if approved | early prototype ahead of order (game-flipper harness, home) | 2026-11-16 | partial: bounded retries, timeouts, persisted state, human escalation; not yet run on a second repo |
 | C. Local inference (optional) | home | not started | | |
 | F. Model adaptation / internals (optional) | home + cloud GPU | not started | | |
+
+### Phase 0 study and application (ROADMAP §1.1)
+
+Reading reported complete by the learner (2026-11-06). Knowledge checks and practice outputs are not yet done.
+
+| Item | Read | Knowledge check explained | Practice output | Status |
+|---|---|---|---|---|
+| (work) VS Code security + Copilot policy surfaces | [x] 2026-11-06 | [ ] trust, approvals, sandboxing, model-policy scope | [ ] permitted tools/models recorded; denied mutation demonstrated in a disposable session | reading done |
+| (home) Claude permissions | [x] 2026-11-06 | [ ] prompt guidance vs enforced capability | [ ] tools restricted before shell/network access granted | reading done |
+| (both) OWASP LLM01 / LLM02 / LLM06 | [x] 2026-11-06 | [ ] trace untrusted data to privileged actions | [ ] synthetic injection/secret test; no production credentials in worker context | reading done |
+| (VPS) Hermes security + updates/backups | [x] 2026-11-06 | [ ] backend, credential and update boundaries | [ ] §5.1 audit (see VPS checklist below) | reading done |
+
+### Section 3 study and application (ROADMAP §3.1–3.5; Phase B, early D)
+
+Studied by the learner through §3.5; §3.6 (work-side Copilot team) not started. Evidence: [game-flipper](https://github.com/slimsomania/game-flipper), checked against its git history on 2026-11-30. Notes: [notes/section-3-agent-team-harness.md](notes/section-3-agent-team-harness.md).
+
+| Item | Status | Evidence / gap |
+|---|---|---|
+| §3.1 Roles | done | Planner (Opus, high effort), builder (Sonnet), reviewer (Opus, high effort), maintainer (Sonnet, every 8 sessions) |
+| §3.2 Communication | done | Mechanism 3 (repo artifacts): `feature_list.json`, `progress.md`, commits. Each session gets a fresh context. Agent teams not used |
+| §3.3 Handoffs | partial | Review range `<base>..HEAD` records the base only; the candidate is not pinned. **The reviewer prompt also reads the builder's notes and progress entry**, so it is not spec + diff only (learner believed it was) |
+| §3.4 Orchestration levels | done | Level 1: manual multi-agent research and verification. Level 3: Claude Agent SDK harness (`harness/run.ts`). Level 2 (subagents/teams in one session): not separately evidenced |
+| §3.4 Gates are code | done | `npm run verify` (unit + Playwright e2e) runs before review; `ci.yml` runs the same verify on PRs to `main`. Whether branch protection actually blocks a failing PR is not demonstrated |
+| §3.5 Materials | studied | Learner-reported |
+| §3.5 Knowledge check | 4/5 | Explained: instructions vs permissions, fresh vs inherited context, tests vs review. Base vs candidate: corrected in notes, restate. Worktree resource limits: not yet explained; example in notes |
+| B: >=5 matched tasks vs single agent | open | No single-agent baseline to compare against |
+| §3.6 Work-side team (Copilot only) | early evidence, not yet studied | Platform "brain" built with multiple Copilot agents: check requirements, compare against existing code, implement, open PR, review, commit (learner-confirmed Copilot only, 2026-11-30). Models, surfaces and gates not recorded |
 
 ### Phase E study and application
 
@@ -41,11 +68,14 @@ Use the assigned sources in ROADMAP §6. Do not mark a live API/cloud criterion 
 | 2026-11-05 | §2 Read first: A practical guide to building AI agents (OpenAI, web) | | same | Single / manager / decentralized; guardrails |
 | 2026-11-05 | §2 Read first: Effective context engineering for AI agents (Anthropic) | | same | Source of the prompt-structure checklist |
 | | **§2 total** | ~2–3 h (roadmap estimate) | Exit criterion met | Follow-ups: A2A (optional §6.7) and evals (§6.3/§10) flagged for deeper study; completed readings need not be repeated |
+| 2026-11-06 | §1.1 Phase 0 security reading (VS Code/Copilot policy, Claude permissions, OWASP LLM01/02/06, Hermes security/updates) | ~4 h (roadmap estimate) | Learner-reported reading only | Knowledge checks and practice outputs open; see Phase 0 table |
+| 2026-11-13 → 11-29 | §3.1–3.5 coding-agent team: roles, communication, handoffs, orchestration levels, materials | learner-reported; 2–3 days of active work | [game-flipper](https://github.com/slimsomania/game-flipper) harness: 65 features, 11 milestones, all done; see §3 table | Section studied; Phase B exit criterion only partly met |
 
 ## Task metrics (ROADMAP §10)
 
 | Date | Task | Setup (single / team / models) | Time to accepted change | Human minutes | Defects found later | Useful vs false review findings | Cost |
 |---|---|---|---|---|---|---|---|
+| 2026-11-13 → 11-29 | game-flipper: full game, 65 features / 11 milestones (home) | Team, scripted: Claude Agent SDK; planner + reviewer Opus, builder + maintainer Sonnet; ad-hoc extra reviews by Copilot and Antigravity | 191 harness sessions over ~2 weeks of calendar time; learner reports 2–3 days active | Learner wrote the game design and resolved blocked features; reports writing no code | No blockers; UI polish open | Harness reviewer: 9 rejections (sent back to builder) out of 76 reviews; learner estimates ~5 useful findings. Copilot/Antigravity: 1–2 issues per manual pass | Claude Pro subscription, no extra spend; ~$205 API-equivalent (harness estimate summed from commit messages) |
 
 ## Open questions / decisions
 
@@ -62,6 +92,7 @@ API/deployment preparation can be arranged when needed (learner-reported, 2026-1
   - [ ] Confirm approved application-model endpoints, authentication, quota/budget and telemetry/data handling; Copilot access does not establish Azure API entitlement
   - [x] Actions, repository protection and workplace Docker use are available (learner-confirmed, 2026-11-05)
   - [ ] Confirm Azure access and workplace Docker licensing before the corresponding practice; Docker availability alone does not establish licensing
+  - [x] Work platform "brain" (LLM wiki approach, multiple agents checking requirements → implement → PR → review) was built with Copilot only (learner-confirmed, 2026-11-30); recorded in the §3 table as early §3.6 evidence. The exact models and Copilot surfaces used (IDE, CLI, cloud agent) were not recorded
 - VPS (Hermes, ROADMAP §5.1):
   - [x] Note the exact Hetzner plan: CX23, 2 vCPU / 4 GB / 40 GB (2026-11-02)
   - [ ] Inspect/back up the source build and data, preserve local patches, and check applicable release/security fixes against the reported build below
@@ -87,5 +118,7 @@ API/deployment preparation can be arranged when needed (learner-reported, 2026-1
 2026-11-05: learner confirmed work Copilot CLI installation/sign-in and availability of Actions, repository protection and workplace Docker use. Cloud execution/issue assignment and no-Anthropic policy coverage were reported tentatively ("I think so"), so remain open. Azure/API access, budgets and Docker licensing were not confirmed.
 
 2026-11-06: learner confirmed Claude Pro with Claude Code, reported no current Codex access but willingness to add it if needed, and reported Hermes updated to the latest version. Exact running Hermes version, backups, security and resource checks remain unverified.
+
+2026-11-30: learner reported §3.1–3.5 done, with the game-flipper harness as evidence. Checked against the repo's git history: 191 sessions, 65/65 features done, 10 features blocked and escalated to the human, 9 review rejections, ~$205 API-equivalent. Two corrections: the reviewer also reads the builder's notes (the learner believed it saw spec + diff only), and the candidate commit is not pinned. Phase B is partial and Phase D has an early prototype. No single-agent baseline exists yet.
 
 2026-11-06: learner supplied Hermes `v0.22.0+119.g0e427d7` (2026-09-24), stable, local build. Exact-version reporting is complete; latest-release status and running gateway verification remain open, as do backups and security/resource checks. The supplied version shares the base/date of the earlier report.
