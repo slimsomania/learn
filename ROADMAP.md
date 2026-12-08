@@ -183,28 +183,35 @@ Do not assume that one role file behaves identically in VS Code Local, the Copil
 | Surface | What it is | How to check you have it |
 |---|---|---|
 | IDE chat / agent mode | Copilot inside VS Code or Visual Studio. Custom agents (`.github/agents`) work here | You're using it today |
-| **Copilot CLI** | A separate terminal tool (`copilot`), GA since 2026-02-25. This is where `/fleet` and headless scripting live | Install it per the [Copilot CLI docs](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-copilot-cli) and sign in. On Business/Enterprise an admin must enable the CLI policy; if it is off, the CLI says so |
+| **Copilot CLI** | A separate terminal tool (`copilot`), GA since 2026-02-25. This is where `/fleet` and headless scripting live | **You have it (Dec 7, 2026):** v1.0.123 signs in and answers prompts with GPT-6.1 Sol in a work repo. Org policy disables third-party MCP servers and the built-in GitHub MCP server there. Setup: [Copilot CLI docs](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-copilot-cli) |
 | Cloud agent (formerly "coding agent") | Assign an issue to Copilot on github.com → it opens a PR | "Copilot" appears in an issue's Assignees list |
 | Third-party coding agents (Agent HQ, public preview) | Separate Codex/Claude cloud agents; outside the current Copilot-only work scope | No work access check needed unless company scope changes |
 | Copilot code review | Copilot as a PR reviewer | You're using it today |
 
-**Your confirmed models (Nov 2026):** GPT-6.1 Sol/Terra, GPT-6 Sol/Luna, GPT-5.6 Sol/Luna (seen in the picker, below) and other recent OpenAI models; not GPT-6 Astra. Non-OpenAI availability remains unknown. On Dec 7, 2026 GitHub listed all of these as GA with no retirement date. GPT-6.2 Sol and GPT-6.2 Astra were added on Nov 17: check whether your org enabled them. OpenAI-only review is acceptable: use a fresh context, optionally another approved tier, and measure findings rather than equating vendor diversity with correctness.
+**Your models at work (Dec 7, 2026, GitHub Copilot app picker):** GPT-6.2 Sol, GPT-6.1 Sol, GPT-6 Sol, GPT-6 Luna, GPT-5.6 Sol, GPT-5.6 Luna and GPT-5.3-Codex. All are OpenAI; no other vendor's model appears. GPT-6.1 Terra was reported in Nov but isn't in this picker, and neither Astra model is offered. Pickers can differ by surface, so treat this as one surface's list. GitHub listed the GPT-6.x and GPT-5.6 models as GA with no retirement date on Dec 7.
+
+**Leave Copilot Fusion off at work.** Both the CLI and the app advertise it. It routes one task across several models, and GitHub's [Nov 17 changelog](https://blog.github.com/changelog/2026-11-17-github-copilot-fusion-updates-more-availability-benchmarks-and-models/) says its Max tier includes Claude Sonnet 5.5. Use it only if the admin confirms your Fusion tiers exclude Anthropic models.
+
+OpenAI-only review is acceptable: use a fresh context, optionally another approved tier, and measure findings rather than equating vendor diversity with correctness.
 
 **Work-account evidence (Nov 5, 2026):** learner-provided screenshots show Cloud as a selectable execution target and GPT-6.1 Sol, GPT-5.6 Sol and GPT-5.6 Luna in the model picker. This supplements the previously reported models, not a complete inventory. The learner also confirmed CLI installation/sign-in and availability of Actions, repository protection and workplace Docker use. Successful cloud execution, issue assignment and no-Anthropic policy coverage were reported tentatively ("I think so") and remain unconfirmed. Azure/API access, budgets and Docker licensing remain open.
 
-**Phase 0 remaining access/admin questions** (CLI installation/sign-in is already confirmed; Agent HQ partner agents are out of scope, not a question to resolve):
+**Work-account evidence (Dec 7, 2026):** screenshots show Copilot CLI v1.0.123 running in a work repo on GPT-6.1 Sol, with a session that consumed AI Credits (so prompts are served), in Manual Approval mode. The CLI reports that org policy disables third-party MCP servers and the built-in GitHub MCP server, and that `gh` isn't installed. The Copilot app's model picker is listed above.
+
+**Phase 0 remaining access/admin questions** (the CLI is confirmed working; Agent HQ partner agents are out of scope, not a question to resolve):
 
 - Copilot cloud execution and issue assignment, the permitted models, and the scope of model policies.
 - **Claude defaults in the CLI.** The [CLI reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference) lists claude-sonnet-4.6 for the built-in `code-review`, `general-purpose` and `security-review` agents and claude-haiku-4.5 for `research`. `task` uses gpt-5.6-luna but falls back to claude-haiku-4.5, and the experimental Rubber Duck uses a Claude critic in GPT sessions. Choosing OpenAI for the main session alone is not enough. Ask whether the org model policy blocks these defaults; the docs don't say.
 - **Policy coverage.** Check delegated/review/permission-approval/background paths against the [policy surfaces](https://docs.github.com/en/copilot/reference/supported-surfaces-for-policies). [Utility models](https://docs.github.com/en/copilot/concepts/models/utility-models) (commit messages, chat titles) ignore model policies, can't be disabled except by turning Copilot off, and their provider isn't named.
 - **Customization lockdown.** Ask whether the enterprise sets `strictPluginOnlyCustomization` (added 2026-11-16). It can block standalone custom agents, skills, hooks and MCP servers, which would likely include repo `.github/agents`.
+- **Copilot Fusion.** Ask which Fusion tiers the enterprise allows and whether any of them include Anthropic models.
 - **Local harness.** Ask whether the enterprise sets the VS Code setting `vscode.temporaryAllowLocalHarness`. When set to `false`, it also blocks the Claude and Codex harnesses.
 
 Editor schema acceptance does not prove runtime enforcement. Until a new surface is cleared, use the existing approved IDE workflow.
 
 Watch: org model-targeting rules (preview) are migrated into the standard model settings and removed on 2027-01-12, which may change which models you see at work; recheck your models after that date. Whether the VS Code Copilot harness ignores or errors on `handoffs`/`agents` is undocumented.
 
-Last verified: Dec 7, 2026 (public references re-checked; work-account evidence from Nov 5; cloud execution and tenant policy enforcement remain unverified).
+Last verified: Dec 7, 2026 (public references re-checked; work-account screenshots from Nov 5 and Dec 7; cloud execution and tenant policy enforcement remain unverified).
 
 Practice (work, B): after the study/knowledge check in §3.5, run one real ticket through separate approved implementer and reviewer sessions, with deterministic tests and PR checks. Adopt CLI/subagents/cloud only if policy and measurements justify them.
 

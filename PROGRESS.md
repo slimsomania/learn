@@ -89,9 +89,12 @@ API/deployment preparation can be arranged when needed (learner-reported, 2026-1
   - [x] Work-account screenshots show a selectable Cloud execution target (2026-11-05); successful execution, issue assignment and policy approval remain unconfirmed
   - [x] Work-account model picker shows GPT-6.1 Sol, GPT-5.6 Sol and GPT-5.6 Luna (2026-11-05); this is not a complete model inventory or proof of policy coverage
   - [x] Copilot CLI installs and signs in (learner-confirmed, 2026-11-05)
+  - [x] Copilot CLI v1.0.123 answers prompts on GPT-6.1 Sol in a work repo; the session consumed AI Credits. Org policy disables third-party MCP servers and the built-in GitHub MCP server in the CLI; `gh` not installed (screenshot, 2026-12-07)
+  - [x] Copilot app model picker: GPT-6.2 Sol, GPT-6.1 Sol, GPT-6 Sol, GPT-6 Luna, GPT-5.6 Sol, GPT-5.6 Luna, GPT-5.3-Codex; all OpenAI, no GPT-6.1 Terra or Astra in this picker (screenshot, 2026-12-07)
+  - [ ] Ask which Copilot Fusion tiers are allowed and whether any include Anthropic models (Fusion Max includes Claude Sonnet 5.5); keep Fusion off until then
   - [ ] Successful Cloud task and "Copilot" issue assignment: learner thinks both are available (2026-11-05); verify on an approved repository
   - Current work scope is GitHub Copilot only (learner-confirmed, 2026-11-05); separate Agent HQ Codex/Claude partner agents are out of scope, not an outstanding access question
-  - [ ] Confirm allowed models and whether any non-OpenAI models are enabled; vendor diversity is not required
+  - [ ] Confirm allowed models and whether any non-OpenAI models are enabled; vendor diversity is not required. The Dec 7 picker shows OpenAI only, but that is one surface, not the policy
   - [ ] Confirm policy coverage for delegated/built-in/fallback, PR review, permission-approval and background model paths; learner thinks coverage exists (2026-11-05), but enforcement remains unconfirmed and main-model selection alone does not establish no-Anthropic compliance. Several built-in CLI agents default to Claude models (ROADMAP §3.6); ask whether org policy blocks them
   - [ ] Ask whether the enterprise sets `strictPluginOnlyCustomization` (can block repo `.github/agents`) or `vscode.temporaryAllowLocalHarness`
   - [ ] After 2027-01-12 (org model-targeting rules removed), recheck which models are enabled at work
