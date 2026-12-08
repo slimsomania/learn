@@ -14,7 +14,7 @@ Recommended core order: **0 -> A -> B -> E -> D**; D can run alongside E after B
 |---|---|---|---|---|
 | 0. Safety and access | both + existing VPS | in progress (§1.1 reading done) | 2026-11-06 | |
 | A. Single-agent mastery | both | not started formally; customization evidenced in game-flipper (CLAUDE.md, role prompts) | | no single-agent §10 baseline yet |
-| B. Coding-agent team | both | in progress: §3.1–3.5 studied, harness evidence (see §3 table) | 2026-11-13 | partial: isolated review, test gate and CI exist; candidate pinning, CI-blocks-merge demo and matched comparison open |
+| B. Coding-agent team | both | in progress: §3.1–3.5 studied, harness evidence (see §3 table) | 2026-11-13 | partial: isolated review, test gate and required CI check on `main` evidenced; candidate pinning and matched comparison open |
 | E. Building AI applications | both; approved APIs | not started | | |
 | D. Scripted orchestration | home; work if approved | early prototype ahead of order (game-flipper harness, home) | 2026-11-16 | partial: bounded retries, timeouts, persisted state, human escalation; not yet run on a second repo |
 | C. Local inference (optional) | home | not started | | |
@@ -41,9 +41,10 @@ Studied by the learner through §3.5; §3.6 (work-side Copilot team) not started
 | §3.2 Communication | done | Mechanism 3 (repo artifacts): `feature_list.json`, `progress.md`, commits. Each session gets a fresh context. Agent teams not used |
 | §3.3 Handoffs | partial | Review range `<base>..HEAD` records the base only; the candidate is not pinned. **The reviewer prompt also reads the builder's notes and progress entry**, so it is not spec + diff only (learner believed it was) |
 | §3.4 Orchestration levels | done | Level 1: manual multi-agent research and verification. Level 3: Claude Agent SDK harness (`harness/run.ts`). Level 2 (subagents/teams in one session): not separately evidenced |
-| §3.4 Gates are code | done | `npm run verify` (unit + Playwright e2e) runs before review; `ci.yml` runs the same verify on PRs to `main`. Whether branch protection actually blocks a failing PR is not demonstrated |
-| §3.5 Materials | studied | Learner-reported |
-| §3.5 Knowledge check | 4/5 | Explained: instructions vs permissions, fresh vs inherited context, tests vs review. Base vs candidate: corrected in notes, restate. Worktree resource limits: not yet explained; example in notes |
+| §3.4 Gates are code | done | `npm run verify` (unit + Playwright e2e) runs before review. Checked via GitHub API 2026-12-07: active ruleset "Protect main" requires a PR, required status check `verify` (GitHub Actions), no force-push or deletion. `ci.yml` runs on PRs to `main` (dev → main releases). Real red run: CI run 204 failed on PR #4 (`8ffb37e`, 2026-11-29); PR #4 merged only after run 206 passed. Bypass list not visible without auth; "require branch up to date" is off |
+| §3.5 Materials | studied (2026-12-07) | Learner-reported, all rows: Copilot vs Claude harness, Copilot and Claude cloud agents, Claude Code local practice, git worktrees, CLAUDE.md / Copilot instructions / AGENTS.md loading. Notes: [claude-code-skills](notes/claude-code-skills.md), [copilot-instructions](notes/copilot-instructions.md), [copilot-custom-agents](notes/copilot-custom-agents.md). Row practice outputs (skill demo in a real repo, loaded-instructions check in a fresh session, worktree port/DB isolation, failing check blocks merge) not yet evidenced |
+| §3.5 Knowledge check | 5/5 (2026-12-07) | All five explained. Base vs candidate and worktree limits passed on 2026-12-07 with gaps noted in [section-3 notes](notes/section-3-agent-team-harness.md#knowledge-check-35): DBs/containers, RAM cap, shared Git refs/config/hooks |
+| §3.5 Work row practice (Copilot roles) | done (2026-12-07) | Learner built the [MS Learn customization lab](https://microsoftlearning.github.io/mslearn-github-copilot-dev/Instructions/Labs/LAB_AK_15_configure_customize_github_copilot_vscode.html) (ContosoInventory Product feature): planner, implementer, read/search-only reviewer, review → fix loop via `handoffs`. Doesn't count for §3.6: handoffs share one conversation |
 | B: >=5 matched tasks vs single agent | open | No single-agent baseline to compare against |
 | §3.6 Work-side team (Copilot only) | early evidence, not yet studied | Platform "brain" built with multiple Copilot agents: check requirements, compare against existing code, implement, open PR, review, commit (learner-confirmed Copilot only, 2026-11-30). Models, surfaces and gates not recorded |
 
@@ -70,6 +71,7 @@ Use the assigned sources in ROADMAP §6. Do not mark a live API/cloud criterion 
 | | **§2 total** | ~2–3 h (roadmap estimate) | Exit criterion met | Follow-ups: A2A (optional §6.7) and evals (§6.3/§10) flagged for deeper study; completed readings need not be repeated |
 | 2026-11-06 | §1.1 Phase 0 security reading (VS Code/Copilot policy, Claude permissions, OWASP LLM01/02/06, Hermes security/updates) | ~4 h (roadmap estimate) | Learner-reported reading only | Knowledge checks and practice outputs open; see Phase 0 table |
 | 2026-11-13 → 11-29 | §3.1–3.5 coding-agent team: roles, communication, handoffs, orchestration levels, materials | learner-reported; 2–3 days of active work | [game-flipper](https://github.com/slimsomania/game-flipper) harness: 65 features, 11 milestones, all done; see §3 table | Section studied; Phase B exit criterion only partly met |
+| 2026-12-07 | §3.5 materials (both machines): memory/instructions, skills, Copilot custom agents, AGENTS.md, worktrees, cloud agents | learner-reported | notes listed in the §3 table | Knowledge check 5/5; practice outputs open |
 
 ## Task metrics (ROADMAP §10)
 
@@ -122,3 +124,9 @@ API/deployment preparation can be arranged when needed (learner-reported, 2026-1
 2026-11-30: learner reported §3.1–3.5 done, with the game-flipper harness as evidence. Checked against the repo's git history: 191 sessions, 65/65 features done, 10 features blocked and escalated to the human, 9 review rejections, ~$205 API-equivalent. Two corrections: the reviewer also reads the builder's notes (the learner believed it saw spec + diff only), and the candidate commit is not pinned. Phase B is partial and Phase D has an early prototype. No single-agent baseline exists yet.
 
 2026-11-06: learner supplied Hermes `v0.22.0+119.g0e427d7` (2026-09-24), stable, local build. Exact-version reporting is complete; latest-release status and running gateway verification remain open, as do backups and security/resource checks. The supplied version shares the base/date of the earlier report.
+
+2026-12-07: learner reported §3.5 materials studied: harness differences, cloud agents, local Claude Code practice, worktrees, and how CLAUDE.md, Copilot instructions and AGENTS.md load. Recorded as study only. The rows' practice outputs are not yet evidenced. Same day: learner explained base vs candidate and worktree resource limits; knowledge check now 5/5 (gaps recorded in notes).
+
+2026-12-07: learner described the game-flipper release flow (dev → main PR, CI required). Checked via the public GitHub API: ruleset "Protect main" is active with a required `verify` check; PR #4 had a failing run (204) before a passing one (206) and merge. Recorded "failing CI blocks merge" as evidenced, with bypass settings unverified.
+
+2026-12-07: learner reported building the MS Learn Copilot customization lab (planner/implementer/reviewer). Recorded as the §3.5 work-row practice output.
