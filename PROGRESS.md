@@ -92,7 +92,9 @@ API/deployment preparation can be arranged when needed (learner-reported, 2026-1
   - [ ] Successful Cloud task and "Copilot" issue assignment: learner thinks both are available (2026-11-05); verify on an approved repository
   - Current work scope is GitHub Copilot only (learner-confirmed, 2026-11-05); separate Agent HQ Codex/Claude partner agents are out of scope, not an outstanding access question
   - [ ] Confirm allowed models and whether any non-OpenAI models are enabled; vendor diversity is not required
-  - [ ] Confirm policy coverage for delegated/built-in/fallback, PR review, permission-approval and background model paths; learner thinks coverage exists (2026-11-05), but enforcement remains unconfirmed and main-model selection alone does not establish no-Anthropic compliance
+  - [ ] Confirm policy coverage for delegated/built-in/fallback, PR review, permission-approval and background model paths; learner thinks coverage exists (2026-11-05), but enforcement remains unconfirmed and main-model selection alone does not establish no-Anthropic compliance. Several built-in CLI agents default to Claude models (ROADMAP §3.6); ask whether org policy blocks them
+  - [ ] Ask whether the enterprise sets `strictPluginOnlyCustomization` (can block repo `.github/agents`) or `vscode.temporaryAllowLocalHarness`
+  - [ ] After 2027-01-12 (org model-targeting rules removed), recheck which models are enabled at work
   - [ ] Confirm approved application-model endpoints, authentication, quota/budget and telemetry/data handling; Copilot access does not establish Azure API entitlement
   - [x] Actions, repository protection and workplace Docker use are available (learner-confirmed, 2026-11-05)
   - [ ] Confirm Azure access and workplace Docker licensing before the corresponding practice; Docker availability alone does not establish licensing
