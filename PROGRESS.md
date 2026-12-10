@@ -14,7 +14,7 @@ Recommended core order: **0 -> A -> B -> E -> D**; D can run alongside E after B
 |---|---|---|---|---|
 | 0. Safety and access | both + existing VPS | in progress (§1.1 reading done) | 2026-11-06 | |
 | A. Single-agent mastery | both | not started formally; customization evidenced in game-flipper (CLAUDE.md, role prompts) | | no single-agent §10 baseline yet |
-| B. Coding-agent team | both | in progress: §3.1–3.5 studied, harness evidence (see §3 table) | 2026-11-13 | partial: test gate and required CI check on `main` evidenced; isolated review partial (see §3 table); candidate pinning and matched comparison open |
+| B. Coding-agent team | both | in progress: §3.1–3.6 studied, harness evidence (see §3 table) | 2026-11-13 | partial: test gate and required CI check on `main` evidenced; isolated review partial (see §3 table); candidate pinning and matched comparison open |
 | E. Building AI applications | both; approved APIs | not started | | |
 | D. Scripted orchestration | home; work if approved | early prototype ahead of order (game-flipper harness, home) | 2026-11-16 | partial: bounded retries, timeouts, persisted state, human escalation; not yet run on a second repo |
 | C. Local inference (optional) | home | not started | | |
@@ -31,9 +31,9 @@ Reading reported complete by the learner (2026-11-06). Knowledge checks and prac
 | (both) OWASP LLM01 / LLM02 / LLM06 | [x] 2026-11-06 | [ ] trace untrusted data to privileged actions | [ ] synthetic injection/secret test; no production credentials in worker context | reading done |
 | (VPS) Hermes security + updates/backups | [x] 2026-11-06 | [ ] backend, credential and update boundaries | [ ] §5.1 audit (see VPS checklist below) | reading done |
 
-### Section 3 study and application (ROADMAP §3.1–3.5; Phase B, early D)
+### Section 3 study and application (ROADMAP §3.1–3.6; Phase B, early D)
 
-Studied by the learner through §3.5; §3.6 (work-side Copilot team) not started. Evidence: [game-flipper](https://github.com/slimsomania/game-flipper), checked against its git history on 2026-11-30. Notes: [notes/section-3-agent-team-harness.md](notes/section-3-agent-team-harness.md).
+Studied by the learner through §3.6 (§3.6 learner-reported 2026-12-09). Evidence: [game-flipper](https://github.com/slimsomania/game-flipper), checked against its git history on 2026-11-30. Notes: [notes/section-3-agent-team-harness.md](notes/section-3-agent-team-harness.md).
 
 | Item | Status | Evidence / gap |
 |---|---|---|
@@ -48,7 +48,7 @@ Studied by the learner through §3.5; §3.6 (work-side Copilot team) not started
 | §3.5 Work row practice (Copilot roles) | done (2026-12-07) | Learner built the [MS Learn customization lab](https://microsoftlearning.github.io/mslearn-github-copilot-dev/Instructions/Labs/LAB_AK_15_configure_customize_github_copilot_vscode.html) (ContosoInventory Product feature): planner, implementer, read/search-only reviewer, review → fix loop via `handoffs`. Doesn't count for §3.6: handoffs share one conversation |
 | §3.5 Home row practice (memory + skills) | done (2026-12-07) | Repo configuration: game-flipper CLAUDE.md and role prompts. Skills: [hermes-skills](https://github.com/slimsomania/hermes-skills) (private; read 2026-12-07), 5 Hermes skills over an LLM wiki: `document-capture`, `learning-plan` (triggered by description, with do/don't-use clauses), `visa-watch` and `ai-digest` (daily cron → Telegram), `e39-listing-watch` (manual). Strong: failed fetch ≠ "nothing new", commit-per-run evidence, verification sections. Open: add a completion footer to `document-capture` (it once failed silently) and confirm it fires without being named; web-reading skills also commit/push, so untrusted content shares a session with shell/git credentials → Phase 0 LLM01 and §5.1 audit |
 | B: >=5 matched tasks vs single agent | open | No single-agent baseline to compare against |
-| §3.6 Work-side team (Copilot only) | early evidence, not yet studied | Platform "brain" built with multiple Copilot agents: check requirements, compare against existing code, implement, open PR, review, commit (learner-confirmed Copilot only, 2026-11-30). Models, surfaces and gates not recorded |
+| §3.6 Work-side team (Copilot only) | studied (2026-12-09); practice open | Learner-reported study. Practice output not yet evidenced: one real work ticket through separate approved implementer and reviewer sessions (fresh reviewer context, not `handoffs`), with deterministic tests and PR checks; record models and surface used. Earlier evidence: platform "brain" built with multiple Copilot agents: check requirements, compare against existing code, implement, open PR, review, commit (learner-confirmed Copilot only, 2026-11-30). Models, surfaces and gates not recorded |
 
 ### Phase E study and application
 
@@ -74,6 +74,7 @@ Use the assigned sources in ROADMAP §6. Do not mark a live API/cloud criterion 
 | 2026-11-06 | §1.1 Phase 0 security reading (VS Code/Copilot policy, Claude permissions, OWASP LLM01/02/06, Hermes security/updates) | ~4 h (roadmap estimate) | Learner-reported reading only | Knowledge checks and practice outputs open; see Phase 0 table |
 | 2026-11-13 → 11-29 | §3.1–3.5 coding-agent team: roles, communication, handoffs, orchestration levels, materials | learner-reported; 2–3 days of active work | [game-flipper](https://github.com/slimsomania/game-flipper) harness: 65 features, 11 milestones, all done; see §3 table | Section studied; Phase B exit criterion only partly met |
 | 2026-12-07 | §3.5 materials (both machines): memory/instructions, skills, Copilot custom agents, AGENTS.md, worktrees, cloud agents | learner-reported | notes listed in the §3 table | Knowledge check 5/5; practice outputs open |
+| 2026-12-09 | §3.6 work-side Copilot team: surfaces, role files, CLI `/fleet`, model selection and Claude defaults, PR review, gates, Fusion | learner-reported | — | Studied; work practice ticket open |
 
 ## Task metrics (ROADMAP §10)
 
@@ -141,3 +142,5 @@ API/deployment preparation can be arranged when needed (learner-reported, 2026-1
 2026-12-07: learner described milestone cross-model reviews (Copilot, Antigravity) of game-flipper: feature-list scope, context incl. `feature_list.json`, whose `notes` carry builder and reviewer narrative (`progress.md` not included), ≥1 bug found each time, fixes checked by a separate Claude session with a full test run. Recorded isolated review as partial; corrected the Phase B status line, which had listed isolated review as evidenced.
 
 2026-12-07: learner reported Hermes skills in regular use; read the private hermes-skills repo (5 skills). Recorded as the §3.5 home-row practice output together with the game-flipper CLAUDE.md.
+
+2026-12-09: learner reported §3.6 (work-side Copilot team) finished. Recorded as study only. The §3.6 work practice (one real ticket through separate implementer and reviewer sessions with tests and PR checks) and the admin questions above remain open.
