@@ -1,7 +1,7 @@
 # Generalized Approach: AI Agent Engineering Roadmap (Nov 2026)
 
 Prepared: November 2, 2026
-Last revised: November 5, 2026
+Last revised: December 7, 2026
 For: a senior developer (React, .NET, Python) improving AI-assisted delivery and preparing for applied AI engineering roles in North America; local inference and model adaptation are optional breadth tracks.
 Merges: [`archive/2026-11/Claude - Agentic AI Learning Path 2026.md`](archive/2026-11/) and [`archive/2026-11/Copilot - AI-agent-workflow-learning-roadmap.md`](archive/2026-11/), with corrections from a fresh source check.
 Status: canonical, living document. Progress is tracked in [PROGRESS.md](PROGRESS.md); every validation pass is logged in [validation-log.md](validation-log.md).
