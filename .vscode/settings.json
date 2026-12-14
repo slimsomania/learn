@@ -1,0 +1,10 @@
+{
+  // Open Markdown files in the rendered preview instead of the raw source.
+  // To edit the source: right-click the tab > "Reopen Editor With..." > "Text Editor",
+  // or open the Command Palette and run "Markdown: Open Preview to the Side" (Ctrl+K V) from the text editor.
+  "workbench.editorAssociations": {
+    "*.md": "vscode.markdown.preview.editor"
+  },
+  "markdown.preview.scrollPreviewWithEditor": true,
+  "markdown.preview.scrollEditorWithPreview": true
+}
