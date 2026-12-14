@@ -54,6 +54,17 @@ Studied by the learner through §3.6 (§3.6 learner-reported 2026-12-09). Eviden
 | B: >=5 matched tasks vs single agent | open | No single-agent baseline to compare against |
 | §3.6 Work-side team (Copilot only) | studied (2026-12-09); practice partial | Learner-reported study. Practice (work PC, 2026-12-09, learner-reported): on the Copilot customization starter app (the §3.5 lab app), planner, implementer and reviewer run as separate roles (learner: "separate engine"); then a second reviewer in a separate session, outside the original context, given the spec originally handed to the planner. That is the fresh-context review §3.5's `handoffs` lab lacked. Surface: VS Code Copilot extension; model: GPT-6.2 Luna for this task (learner-reported 2026-12-09; not in the Dec 7 picker list, which had GPT-6.2 Sol, so confirm the name). Team policy: every change reaches a branch through a PR, with Copilot code review as one reviewer. Gaps: a lab app, not a real work ticket; whether this task itself went through a PR not recorded; no deterministic test run or required CI check recorded (Copilot review isn't a deterministic gate); whether the second reviewer saw the exact base..candidate diff not recorded. Full exit: one real work ticket through separate approved implementer and reviewer sessions (fresh reviewer context, not `handoffs`), with deterministic tests and PR checks; record models and surface used. Earlier evidence: platform "brain" built with multiple Copilot agents: check requirements, compare against existing code, implement, open PR, review, commit (learner-confirmed Copilot only, 2026-11-30). Models, surfaces and gates not recorded |
 
+### Section 4 study and application (ROADMAP §4: working with different models together)
+
+Studied by the learner (learner-reported 2026-12-10).
+
+| Item | Status | Evidence / gap |
+|---|---|---|
+| §4 reading + [AI Coding Workflows: From Cloud to Local](https://www.deeplearning.ai/courses/ai-coding-workflows-from-cloud-to-local) (DLAI + JetBrains) | studied (2026-12-10) | Learner takeaway: OpenCode is a vendor-independent harness that works with hosted models (via OpenRouter) and local ones (LM Studio). Not installed or used on a real task yet |
+| Existing multi-model setup (Hermes, VPS) | in use (config.yaml v52 supplied 2026-12-10) | OpenRouter (`https://openrouter.ai/api/v1`, chat_completions). Primary `poolside/laguna-s-2.1:free`; fallbacks in order `nvidia/nemotron-3-ultra-550b-a55b:free` → `thinkingmachines/inkling:free` → `cohere/north-mini-code:free`. Exception: `visa-watch` cron uses paid `google/gemini-3.7-flash`; `e39-listing-watch` and everything else use the free chain. Toolsets on both CLI and Telegram include terminal, code_execution, file, browser, web, memory, delegation, cronjob. Gaps: (1) is the model that actually answered logged per run (§4 "resolved provider")? (2) OpenRouter privacy/data-policy settings not checked for the four free models, which see every non-visa task, including memory and file contents; (3) free models + web/browser input + terminal/file/git in one session: untrusted page text can reach privileged tools (Phase 0 LLM01/LLM06, §5.1 audit); (4) free-tier rate limits and model removals make the chain's behaviour change without a config change |
+| §4 knowledge check | open | Explain the variable being changed, resolved provider, context/effort settings and billing identity, using the Hermes fallback chain as the example |
+| §4 practice: matched comparison | open | Same base commit and acceptance criteria. (a) fresh-context review by the same model vs (b) a review by a different model; record §10 metrics. Candidates at home: Claude Code vs `agy`, or OpenCode + OpenRouter |
+
 ### Phase E study and application
 
 Use the assigned sources in ROADMAP §6. Do not mark a live API/cloud criterion complete from a stub-only exercise.
@@ -80,6 +91,7 @@ Use the assigned sources in ROADMAP §6. Do not mark a live API/cloud criterion 
 | 2026-12-07 | §3.5 materials (both machines): memory/instructions, skills, Copilot custom agents, AGENTS.md, worktrees, cloud agents | learner-reported | notes listed in the §3 table | Knowledge check 5/5; practice outputs open |
 | 2026-12-09 | §3.6 work-side Copilot team: surfaces, role files, CLI `/fleet`, model selection and Claude defaults, PR review, gates, Fusion | learner-reported | — | Studied |
 | 2026-12-09 | §3.6 work practice: plan → implement → review on the Copilot customization starter app, plus a second fresh-context reviewer given the planner's spec | learner-reported | see §3 table | Partial: VS Code, GPT-6.2 Luna; lab app, not a real ticket; tests and required checks not recorded |
+| 2026-12-10 | §4 working with different models + DLAI "AI Coding Workflows: From Cloud to Local" (Claude Code ↔ OpenCode, OpenRouter, LM Studio) | learner-reported; course ~1.5 h (roadmap estimate) | see §4 table | Studied; knowledge check and matched comparison open |
 
 ## Task metrics (ROADMAP §10)
 
@@ -155,3 +167,7 @@ API/deployment preparation can be arranged when needed (learner-reported, 2026-1
 2026-12-09: learner added: VS Code Copilot extension, GPT-6.2 Luna (not in the Dec 7 picker list; name to confirm), and a team policy that all changes go through PRs with Copilot code review as a reviewer. §3.6 practice stays partial: lab app, no deterministic tests or required CI check recorded, and the review's diff scope isn't known.
 
 2026-12-09: roadmap revised after an independent relevance audit (GitHub Copilot, GPT-6.2 Sol). E1 may now start alongside A's baseline and B's matched runs; two next moves added above. Hermes build date annotated (upstream commit dated 2026-10-13) and latest upstream release noted. No learner progress is claimed.
+
+2026-12-10: learner reported §4 studied, including the DLAI "AI Coding Workflows: From Cloud to Local" course (OpenCode with OpenRouter or LM Studio). Learner also described Hermes model routing: OpenRouter, a Gemini model pinned for one web-scraping task, and a ranked free-model fallback chain for other tasks. Recorded as study plus existing setup. The §4 knowledge check and matched comparison remain open. Data policy and per-run model logging for the free models remain unchecked.
+
+2026-12-10: learner supplied Hermes model config (config.yaml v52): four-model free OpenRouter chain, paid `google/gemini-3.7-flash` only for `visa-watch`, full toolsets on CLI and Telegram. Recorded in the §4 table with four open checks: per-run model logging, free-model data policy, untrusted web input reaching terminal/file tools, and free-tier churn.
