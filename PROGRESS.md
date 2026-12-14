@@ -8,6 +8,10 @@ Tracks the phases in [ROADMAP.md](ROADMAP.md). For each topic: study -> explain 
 
 Recommended core order: **0 -> A -> B -> E -> D**; D can run alongside E after B is repeatable. C and F are optional. No fixed weekly calendar or mandatory extra harness/certificate.
 
+**Next moves (2026-12-09):**
+1. Run one exact-SHA, fresh-context review on an approved ticket. Give the reviewer the spec, the pinned base..candidate diff and the check results, not the implementer's narrative. This closes the §3.3 pinning gap and the §3.6 practice gap.
+2. Start E1 for the support capstone with a labeled synthetic batch and a non-AI (rules-and-template) baseline. Measure quality and reviewer time before adding tools, retrieval or more agents.
+
 ## Phase status
 
 | Phase | Machine | Status | Started | Exit criterion met |
@@ -15,7 +19,7 @@ Recommended core order: **0 -> A -> B -> E -> D**; D can run alongside E after B
 | 0. Safety and access | both + existing VPS | in progress (§1.1 reading done) | 2026-11-06 | |
 | A. Single-agent mastery | both | not started formally; customization evidenced in game-flipper (CLAUDE.md, role prompts) | | no single-agent §10 baseline yet |
 | B. Coding-agent team | both | in progress: §3.1–3.6 studied, harness evidence (see §3 table) | 2026-11-13 | partial: test gate and required CI check on `main` evidenced; isolated review partial (see §3 table); candidate pinning and matched comparison open |
-| E. Building AI applications | both; approved APIs | not started | | |
+| E. Building AI applications | both; approved APIs | not started; E1 may start now, alongside A's baseline and B's matched runs (ROADMAP §1, revised 2026-12-09) | | |
 | D. Scripted orchestration | home; work if approved | early prototype ahead of order (game-flipper harness, home) | 2026-11-16 | partial: bounded retries, timeouts, persisted state, human escalation; not yet run on a second repo |
 | C. Local inference (optional) | home | not started | | |
 | F. Model adaptation / internals (optional) | home + cloud GPU | not started | | |
@@ -108,8 +112,8 @@ API/deployment preparation can be arranged when needed (learner-reported, 2026-1
   - [x] Note the exact Hetzner plan: CX23, 2 vCPU / 4 GB / 40 GB (2026-11-02)
   - [ ] Inspect/back up the source build and data, preserve local patches, and check applicable release/security fixes against the reported build below
   - [x] Hermes update reported complete (2026-11-06); whether the installed build is the latest applicable release remains unverified
-  - [x] Exact Hermes version supplied: `v0.22.0+119.g0e427d7` (2026-09-24), stable, local build (learner-reported, 2026-11-06)
-  - [ ] Verify the running gateway matches the reported build and check applicable releases/fixes; the supplied version shares the earlier reported base/date, so it does not by itself establish an update or latest-release status
+  - [x] Exact Hermes version supplied: `v0.22.0+119.g0e427d7` (2026-09-24 as reported; upstream commit `0e427d7` is dated 2026-10-13), stable, local build (learner-reported, 2026-11-06)
+  - [ ] Verify the running gateway matches the reported build and check applicable releases/fixes. Latest upstream is v1.0.0 (2026-12-08), so the reported build is behind. Four advisories probably apply depending on the features in use, and v1.0.0 has breaking changes to check before updating (ROADMAP §5.1)
   - [ ] Set container limits that fit 4 GB/40 GB, then check host RAM headroom with `free -m` and `docker stats` during a light job
   - [ ] Check §5.1 authorization, approvals, backend/mount/network isolation, credential passthrough, hooks/plugins and secret protection
 - Home, when selecting API/extra-reviewer practice:
@@ -149,3 +153,5 @@ API/deployment preparation can be arranged when needed (learner-reported, 2026-1
 2026-12-09: learner reported §3.6 work practice on the Copilot customization starter app: separate planner, implementer and reviewer roles, then a second reviewer in a separate session given only the planner's original spec. Recorded as partial. The fresh-context second review is new compared with the §3.5 `handoffs` lab, but it ran on a lab app, and models, surface, tests, PR checks and the review's diff scope weren't reported.
 
 2026-12-09: learner added: VS Code Copilot extension, GPT-6.2 Luna (not in the Dec 7 picker list; name to confirm), and a team policy that all changes go through PRs with Copilot code review as a reviewer. §3.6 practice stays partial: lab app, no deterministic tests or required CI check recorded, and the review's diff scope isn't known.
+
+2026-12-09: roadmap revised after an independent relevance audit (GitHub Copilot, GPT-6.2 Sol). E1 may now start alongside A's baseline and B's matched runs; two next moves added above. Hermes build date annotated (upstream commit dated 2026-10-13) and latest upstream release noted. No learner progress is claimed.
