@@ -256,6 +256,15 @@ task intake → validate scope → git worktree add → launch implementer (head
 
 Your coordinator must handle: task IDs and state, exit codes, timeouts, cancellation, retry limits, commit identity (re-review after any change), cost/concurrency caps, secrets kept out of worker env, escalation to you.
 
+**Reading this section with game-flipper in hand (home):** the [game-flipper harness](https://github.com/slimsomania/game-flipper/tree/main/harness) is already a coordinator of this kind. It runs headless `claude -p` workers with stream-json output, scoped permissions, a model per role, timeouts, process-tree kill, attempt limits, its own test gate, a review range and human stops. Use the table below as a checklist against that code, not as new material. The open gaps are:
+1. Workers inherit the full `process.env`.
+2. The in-loop reviewer is the same vendor as the builder.
+3. One working tree and one run at a time: no worktree per task.
+4. No hard aggregate cost cap.
+5. No deliberate failure injection (see the knowledge check below).
+6. Not yet run on a second repo.
+7. No Copilot work route.
+
 | Resource / machine | Cost · selected study | Learn -> apply |
 |---|---|---|
 | (work, if approved) [Copilot programmatic execution](https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically) + [CLI reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference) | Free docs; Copilot usage/CI costs · ~2 h | Scoped tools, explicit permitted models, JSONL and sessions -> implement one bounded `-p` invocation; do not copy blanket permissions or model-generated YES/NO shell gates |
