@@ -286,7 +286,7 @@ Last verified: Nov 5, 2026 (public contracts and study coverage; no unattended r
 
 Hermes is the Telegram front door and notification layer, not the code orchestrator. Your source-built instance runs on a Hetzner CX23 (2 vCPU, 4 GB RAM, 40 GB disk), not on the laptop. It cannot reach a powered-off or unreachable laptop. Use a cloud runner for laptop-off work; keep the small VPS for notifications and measured light jobs.
 
-**Update status (learner-reported, Nov 6, 2026):** the learner reported completing an update and supplied `v0.22.0+119.g0e427d7`, stable, local build. The learner reported 2026-09-24, but upstream commit `0e427d7` is dated 2026-10-13. The running gateway has not been independently checked. Backups, security and resource checks remain open in PROGRESS.md.
+**Update status (learner-reported, Dec 16, 2026):** updated to v1.0.5, the latest release (published the same day), so the advisories below are past their fix versions. Checked on the VPS the same day: the gateway runs v1.0.5. The configuration audit (sudo rights, approvals, toolsets, leaked credentials, resource limits) remains open in PROGRESS.md.
 
 **Upstream (checked Dec 9, 2026):** the latest release is [v1.0.0](https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0) (Dec 8, 2026), 5,000+ commits past the reported build. It shipped with a waived e2e CI stage, and post-1.0 canaries add more webhook hardening. An upstream release is not proof of what runs on the VPS: audit before expanding access. Advisories that probably apply to the reported build, depending on the features in use:
 - [GHSA-98mv-wgm6-54f5](https://github.com/advisories/GHSA-98mv-wgm6-54f5) (High): dashboard CORS/WebSocket origin check, fixed in 0.22.7. Applies if the dashboard runs.
